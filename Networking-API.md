@@ -7,14 +7,19 @@ Mod.java
 @Cubimod(id = "samplemod", name = "Sample Mod", authors = {"Somebody"}, description = "A sample mod")
 public class Mod {
 
-public Mod() {
-  System.out.println("A mod by the amazing Auguste Rame and his friends!");
-   Jukebox.songs.clear();
-	}
-	
-	public void onUpdate(Graphics g) {
+	public Mod() {
 		
 	}
 	
+	public void onUpdate(Graphics g) {
+		if (Cubigy.getInstance().currentScreen instanceof GameScreen) {
+			System.out.println(((GameScreen) Cubigy.getInstance().currentScreen).getClient().getPort());
+		}
+	}
+	
 }
+```
+Output:
+```
+19127
 ```
